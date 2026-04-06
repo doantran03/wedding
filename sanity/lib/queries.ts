@@ -62,4 +62,7 @@ export const WEDDING_QUERY = `*[_type == "wedding"][0]{
       "map_url": event_address_url
     }
   },
+  "album": album->{
+    "images": images[].asset->url
+  }
 }`;

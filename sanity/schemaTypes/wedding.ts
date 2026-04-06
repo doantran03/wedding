@@ -45,7 +45,7 @@ export const WeddingType = defineType({
         name: 'album', 
         title: 'Album ảnh', 
         type: 'reference',
-        to: [{ type: 'loveStory' }],
+        to: [{ type: 'album' }],
     }),
   ],
 })

@@ -461,39 +461,26 @@ export default async function Home() {
                 <h2>Our Gallery</h2>
               </div>
             </div>
-            <div className="col-12">
-              <div className="gallery-menu text-center">
-                <button className="active" data-filter="*">All</button>
-                <button data-filter=".Pre-Wedding">Pre Wedding</button>
-                <button data-filter=".Enagagement">Enagagement</button>
-                <button data-filter=".Parties">Parties</button>
-              </div>
-            </div>
           </div>
           
           <div className="row grid">
-            {[
-              { src: "1.jpg", category: "Pre-Wedding" },
-              { src: "4.jpg", category: "Enagagement" },
-              { src: "2.jpg", category: "Pre-Wedding" },
-              { src: "3.jpg", category: "Parties" },
-              { src: "5.jpg", category: "Enagagement Parties" },
-              { src: "6.jpg", category: "Enagagement Parties" },
-            ].map((item, index) => (
+            {weddingData?.album?.images?.map((url : string, index : number) => (
               <div 
                 key={index} 
-                className={`col-lg-4 col-md-6 col-sm-6 col-12 grid-item ${item.category}`}
+                className="col-lg-4 col-md-6 col-sm-6 col-12 grid-item"
               >
                 <div className="gallery-single">
-                  {/* Giữ nguyên class expand-img cho các thư viện lightbox nếu bạn có dùng */}
-                  <a href={`/assets/img/gallery/${item.src}`} className="expand-img">
+                  {/* href trỏ trực tiếp đến URL ảnh từ Sanity để mở Lightbox */}
+                  <a href={url} className="expand-img" target="_blank" rel="noreferrer">
                     <div style={{ position: 'relative', width: '100%', height: '250px' }}>
                       <Image
-                        src={`/assets/img/gallery/${item.src}`}
-                        alt={`Gallery image ${index + 1}`}
+                        src={url}
+                        alt={`Wedding gallery image ${index + 1}`}
                         fill
                         style={{ objectFit: 'cover' }}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        placeholder="blur"
+                        blurDataURL={url}
                       />
                     </div>
                   </a>
